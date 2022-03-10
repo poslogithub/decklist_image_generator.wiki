@@ -19,3 +19,23 @@ MTGAのデッキリストは1枚しか無いカードがカード名しか見え
 * MTGAのエクスポートtxtを入力とする。
 * 画像の取得は[MAGIC: THE GATHERING - DEVELOPERS](https://magicthegathering.io/)経由で何とかする。
   * [ゆかりねっとコネクター Neo](https://www.machanbazaar.com/ync-neo/)の[MTGカード支援プラグイン](https://www.machanbazaar.com/plugin_mtg/)のキャッシュを使えばいいじゃん
+
+## TODO
+
+MTGAのエクスポートtxtを入力として、以下の4次元配列を返すメソッドを作る。
+
+* デッキ
+  * クリーチャー・カード
+    * マナ総量（1以下, 2, 3, 4, 5, 6以上）
+      * カード名, セット名, コレクター番号のタプル
+  * クリーチャーでも土地でもないカード
+    * マナ総量（1以下, 2, 3, 4, 5, 6以上）
+      * カード名, セット名, コレクター番号のタプル
+  * 土地
+    * 基本土地or基本でない土地
+      * カード名, セット名, コレクター番号, 枚数のタプル  ※枚数は基本土地のみ
+* サイドボード
+  * 同上
+
+各マナ総量or基本土地のリストにタプルを突っ込んでから、各配列をソートするのが良いと思う。<br />
+基本土地は[ImageFont Module](https://qiita.com/implicit_none/items/a9bf7eebe125c9d773eb)を使って枚数を文字で書く。<br />
